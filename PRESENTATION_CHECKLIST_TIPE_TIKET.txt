@@ -1,0 +1,364 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                    📋 PRESENTATION CHECKLIST & PREPARATION                   ║
+║                  Fitur Manajemen Tipe Tiket - Quick Reference                ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════════
+PRE-PRESENTATION CHECKLIST (Sebelum Presentasi)
+═══════════════════════════════════════════════════════════════════════════════════
+
+📋 TECHNICAL PREPARATION
+──────────────────────────────────────────────────────────────────────────────
+
+[ ] 1. Periksa koneksi internet
+       Status: __________________________
+
+[ ] 2. Test login credentials admin
+       Email: admin@example.com
+       Password: password
+       Status: __________________________
+
+[ ] 3. Test semua fitur CRUD sebelumnya
+       [ ] Create: Tambah 1 tipe tiket baru
+       [ ] Read: Verify semua 5 tipe awal muncul
+       [ ] Update: Edit 1 tipe tiket
+       [ ] Delete: Delete tipe tiket yang baru ditambah
+       Status: __________________________
+
+[ ] 4. Test integrasi dengan event
+       [ ] Buka halaman event
+       [ ] Klik event untuk lihat detail
+       [ ] Lihat dropdown tipe tiket di form tambah tiket
+       [ ] Verify semua tipe tiket muncul di dropdown
+       Status: __________________________
+
+[ ] 5. Test sidebar menu
+       [ ] Menu "Manajemen Tipe Tiket" ada di sidebar
+       [ ] Klik menu dan navigate ke halaman yang benar
+       [ ] Verify responsive mode (collapsed sidebar)
+       Status: __________________________
+
+[ ] 6. Clear browser cache
+       [ ] Press Ctrl+Shift+Delete (or Command+Shift+Delete)
+       [ ] Clear cache & cookies
+       [ ] Status: __________________________
+
+[ ] 7. Test pada device yang akan digunakan untuk presentasi
+       [ ] Resolution okayed for projection
+       [ ] Zoom level appropriate
+       [ ] Font size readable dari jarak jauh
+       [ ] Status: __________________________
+
+───────────────────────────────────────────────────────────────────────────────
+
+🎥 ENVIRONMENT SETUP
+──────────────────────────────────────────────────────────────────────────────
+
+[ ] 1. Open browser dan login ke aplikasi
+       Status: __________________________
+
+[ ] 2. Keep dev tools CLOSED selama presentation
+       Status: __________________________
+
+[ ] 3. Disable notifications
+       [ ] Windows notifications: OFF
+       [ ] Browser notifications: OFF
+       [ ] Chat apps: Put in silent mode
+       Status: __________________________
+
+[ ] 4. Siapkan 2 windows/tabs
+       [ ] Tab 1: Admin Tipe Tiket (http://localhost/ticketing_app/admin/tipe-tikets)
+       [ ] Tab 2: Event show page (http://localhost/ticketing_app/admin/events/[id])
+       Status: __________________________
+
+[ ] 5. Screenshot/recordings backup
+       [ ] Download screenshot key points
+       [ ] Record demo video sebagai backup
+       [ ] Simpan di folder presentations
+       Status: __________________________
+
+───────────────────────────────────────────────────────────────────────────────
+
+🎤 PRESENTATION SETUP
+──────────────────────────────────────────────────────────────────────────────
+
+[ ] 1. Siapkan projector/screen
+       [ ] Test resolution & color
+       [ ] Focus & alignment OK
+       [ ] Audio tested (jika ada)
+       Status: __________________________
+
+[ ] 2. Siapkan notes/script
+       [ ] Print script atau buka di secondary device
+       [ ] Have checklist ini di tangan
+       [ ] Highlight key points
+       Status: __________________________
+
+[ ] 3. Siapkan pointer/clicker
+       [ ] Baterai penuh
+       [ ] Tested dengan presenter
+       [ ] Backup pointer tersedia
+       Status: __________________________
+
+[ ] 4. Siapkan dokumentasi
+       [ ] Print hard copy untuk distribution
+       [ ] Have link/QR code untuk digital copy
+       [ ] Business card dengan contact info
+       Status: __________________________
+
+[ ] 5. Setup audio
+       [ ] Volume tested
+       [ ] Microphone checked (jika ada)
+       [ ] Minimize background noise
+       Status: __________________________
+
+═══════════════════════════════════════════════════════════════════════════════════
+DURING PRESENTATION CHECKLIST (Saat Presentasi)
+═══════════════════════════════════════════════════════════════════════════════════
+
+⏱️ TIMING REFERENCE
+──────────────────────────────────────────────────────────────────────────────
+
+Total Durasi: ~20 menit
+
+Opening                               : 2-3 menit  [ Mulai: ____ Selesai: ____ ]
+Latar Belakang & Kebutuhan            : 1-2 menit  [ Mulai: ____ Selesai: ____ ]
+Requirements                          : 1-2 menit  [ Mulai: ____ Selesai: ____ ]
+Arsitektur & Teknologi                : 1-2 menit  [ Mulai: ____ Selesai: ____ ]
+DEMO LIVE (5 Parts)                   : 5-7 menit  [ Mulai: ____ Selesai: ____ ]
+Integrasi dengan Fitur Lain           : 2-3 menit  [ Mulai: ____ Selesai: ____ ]
+Timeline & Status                     : 1-2 menit  [ Mulai: ____ Selesai: ____ ]
+Fitur Unggulan                        : 1-2 menit  [ Mulai: ____ Selesai: ____ ]
+Future Enhancements                   : 1 menit    [ Mulai: ____ Selesai: ____ ]
+Kesimpulan                            : 1 menit    [ Mulai: ____ Selesai: ____ ]
+Q&A                                   : 3-5 menit  [ Mulai: ____ Selesai: ____ ]
+───────────────────────────────────────────────────────────────────────────────
+
+📌 OPENING CHECKLIST
+──────────────────────────────────────────────────────────────────────────────
+
+[ ] Stand di posisi yang visible ke semua audience
+[ ] Senyum dan eye contact dengan audience
+[ ] Test microphone (jika ada) dengan quick "check"
+[ ] Confirm bisa terdengar dari seluruh ruangan
+[ ] Introduce diri secara singkat
+[ ] State agenda dengan jelas
+[ ] Ask if ada technical issues dari audience
+[ ] Proceed jika semua OK
+
+───────────────────────────────────────────────────────────────────────────────
+
+🎬 DEMO EXECUTION CHECKLIST
+──────────────────────────────────────────────────────────────────────────────
+
+DEMO PART 1 - LOGIN:
+  [ ] Buka URL login
+  [ ] Narrate setiap step
+  [ ] Input credentials
+  [ ] Klik login
+  [ ] Wait untuk page load dengan sabar
+  [ ] Lihat dashboard
+  Status: ✓ Selesai pada menit: ___
+
+DEMO PART 2 - NAVIGATE KE TIPE TIKET:
+  [ ] Point ke sidebar menu
+  [ ] Klik "Manajemen Tipe Tiket"
+  [ ] Narrate saat page loading
+  [ ] Tunjukkan halaman yang sudah loaded
+  [ ] Highlight tombol & tabel
+  Status: ✓ Selesai pada menit: ___
+
+DEMO PART 3 - READ (LIHAT DATA):
+  [ ] Tunjuk heading halaman
+  [ ] Tunjuk button "Tambah Tipe Tiket"
+  [ ] Scroll tabel perlahan
+  [ ] Count dan mention 5 tipe awal
+  [ ] Point ke kolom: No, Nama Tipe Tiket, Aksi
+  [ ] Highlight button Edit dan Hapus di setiap baris
+  Status: ✓ Selesai pada menit: ___
+
+DEMO PART 4 - CREATE (TAMBAH):
+  [ ] Klik button "Tambah Tipe Tiket"
+  [ ] PAUSE untuk modal muncul
+  [ ] Tunjuk form fields
+  [ ] Input nama dengan jelas: "Group VIP"
+  [ ] Klik Simpan
+  [ ] Wait untuk toast notification
+  [ ] Point ke success message
+  [ ] Show tabel updated dengan data baru
+  [ ] Narrate setiap step
+  Status: ✓ Selesai pada menit: ___
+
+DEMO PART 5 - UPDATE (EDIT):
+  [ ] Klik button "Edit" di baris "Group VIP"
+  [ ] PAUSE untuk modal edit muncul
+  [ ] Show field pre-filled
+  [ ] Clear dan input nama baru: "Group VIP Plus"
+  [ ] Klik Simpan
+  [ ] Point ke success message
+  [ ] Show data berubah di tabel
+  Status: ✓ Selesai pada menit: ___
+
+DEMO PART 6 - DELETE (HAPUS):
+  [ ] Klik button "Hapus" di baris "Group VIP Plus"
+  [ ] PAUSE untuk modal confirm muncul
+  [ ] Show confirmation message
+  [ ] Klik Hapus untuk confirm
+  [ ] Point ke success notification
+  [ ] Show data hilang dari tabel
+  [ ] Narrate bahwa data sudah dihapus dari database
+  Status: ✓ Selesai pada menit: ___
+
+DEMO PART 7 - INTEGRASI:
+  [ ] Navigate ke halaman Event
+  [ ] Klik salah satu event
+  [ ] Scroll ke section "List Tiket"
+  [ ] Klik "Tambah Tiket"
+  [ ] PAUSE untuk modal muncul
+  [ ] Point ke dropdown "Tipe Tiket"
+  [ ] Klik dropdown
+  [ ] Show semua tipe tiket dari database
+  [ ] Narrate integrasi yang seamless
+  Status: ✓ Selesai pada menit: ___
+
+───────────────────────────────────────────────────────────────────────────────
+
+👂 ENGAGEMENT & AUDIENCE
+──────────────────────────────────────────────────────────────────────────────
+
+[ ] Observasi facial expressions audience
+[ ] Perhatikan apakah ada yang terlihat confusion
+[ ] Pause untuk questions di key moments
+[ ] Invite participation: "Ada yang ingin tanya?"
+[ ] Acknowledge good questions
+[ ] Keep energy level tetap tinggi
+[ ] Vary tone dan pace untuk avoid monotone
+
+───────────────────────────────────────────────────────────────────────────────
+
+🛑 TROUBLESHOOTING DURING PRESENTATION
+──────────────────────────────────────────────────────────────────────────────
+
+Jika ada masalah:
+
+MASALAH: Page loading slow
+SOLUSI:
+  [ ] Keep narrating sementara waiting
+  [ ] Use backup screenshot/recording
+  [ ] Say "Network momentarily slow, let me show you..."
+  [ ] Proceed dengan confidence
+
+MASALAH: Demo crash atau error
+SOLUSI:
+  [ ] Don't panic, stay calm
+  [ ] Say "Let me quickly fix this..."
+  [ ] Switch ke backup (screenshot/video)
+  [ ] Offer: "Let me show you the video recording..."
+
+MASALAH: Audience tidak bisa see screen clearly
+SOLUSI:
+  [ ] Ask: "Can everyone see OK?"
+  [ ] Increase zoom jika perlu
+  [ ] Narrate lebih detail apa yang sedang ditunjuk
+  [ ] Have printed material ready
+
+MASALAH: Login tidak work
+SOLUSI:
+  [ ] Use pre-login browser jika sudah prepare
+  [ ] Check keyboard layout (CAPS LOCK)
+  [ ] Say "I'll try alternate login..."
+  [ ] Switch ke pre-recorded demo
+
+═══════════════════════════════════════════════════════════════════════════════════
+POST-PRESENTATION CHECKLIST (Setelah Presentasi)
+═══════════════════════════════════════════════════════════════════════════════════
+
+[ ] 1. Thank audience untuk attention
+[ ] 2. Invite more questions
+[ ] 3. Provide contact information
+[ ] 4. Distribute dokumentasi
+[ ] 5. Collect feedback (verbal atau form)
+[ ] 6. Mention next steps
+[ ] 7. Network dengan attendees
+[ ] 8. Document any action items
+
+───────────────────────────────────────────────────────────────────────────────
+
+📝 FEEDBACK COLLECTION
+──────────────────────────────────────────────────────────────────────────────
+
+Siapkan simple feedback form atau pertanyaan:
+
+Pertanyaan yang bisa diajukan:
+1. "Apa feedback Anda tentang fitur ini?"
+2. "Ada yang ingin ditambahkan di masa depan?"
+3. "Seberapa useful fitur ini untuk tim Anda?"
+4. "Ada pertanyaan teknis yang ingin didiskusikan?"
+
+Catat feedback untuk:
+[ ] Future improvements
+[ ] Team discussion
+[ ] Product roadmap
+[ ] Stakeholder communication
+
+═══════════════════════════════════════════════════════════════════════════════════
+QUICK REFERENCE - KEY STATISTICS
+═══════════════════════════════════════════════════════════════════════════════════
+
+FITUR OVERVIEW:
+  • 1 Model
+  • 1 Controller (7 methods)
+  • 1 Form Request
+  • 4 Views
+  • 7 Routes
+  • 1 Migration
+  • 1 Seeder (5 initial data)
+
+REQUIREMENTS:
+  ✓ A: CRUD Lengkap
+  ✓ B: Atribut Minimal (Nama)
+  ✓ C: Variasi Tiket (5 default types)
+  ✓ D: Capability Admin (Create/Read/Update/Delete)
+
+TEKNOLOGI:
+  • Laravel 11
+  • Eloquent ORM
+  • Blade Templates
+  • Tailwind CSS
+  • DaisyUI
+
+INTEGRASI:
+  • Sidebar Menu
+  • Event Dropdown
+  • Admin Middleware
+  • CSRF Protection
+
+═══════════════════════════════════════════════════════════════════════════════════
+DEMO NOTES - TALKING POINTS
+═══════════════════════════════════════════════════════════════════════════════════
+
+SAAT DEMO CREATE:
+"Jadi di sini kita bisa tambah tipe tiket baru. Admin tinggal klik tombol, 
+isi nama, dan simpan. Sangat simple dan efisien. Semua data langsung 
+tersimpan di database."
+
+SAAT DEMO UPDATE:
+"Jika ada perubahan, admin bisa klik edit, ubah nama, dan simpan. 
+Perubahan langsung terupdate di sistem."
+
+SAAT DEMO DELETE:
+"Untuk menghapus, ada konfirmasi dulu untuk avoid accidental deletion. 
+Admin perlu confirm, baru data dihapus."
+
+SAAT DEMO INTEGRASI:
+"Yang cool dari fitur ini adalah terintegrasi dengan sistem. 
+Lihat di sini, dropdown automatically menampilkan semua tipe tiket 
+yang sudah kita buat. Admin tidak perlu manual input lagi."
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+Semoga presentation berjalan SEMPURNA! 🌟
+
+═══════════════════════════════════════════════════════════════════════════════════

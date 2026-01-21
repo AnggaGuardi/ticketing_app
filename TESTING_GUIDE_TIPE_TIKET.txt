@@ -1,0 +1,350 @@
+═════════════════════════════════════════════════════════════════════════════════
+TESTING GUIDE - FITUR MANAJEMEN TIPE TIKET
+═════════════════════════════════════════════════════════════════════════════════
+
+═════════════════════════════════════════════════════════════════════════════════
+MANUAL TESTING VIA WEB BROWSER
+═════════════════════════════════════════════════════════════════════════════════
+
+PREREQUISITE:
+  • Laravel development server running
+  • Database sudah ter-migrate
+  • User admin sudah ter-seed
+  • Browser (Chrome, Firefox, Edge, etc)
+
+STEP-BY-STEP TESTING:
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 1: Akses Login Admin
+───────────────────────────
+
+1. Navigate ke: http://localhost:8000/login
+2. Login dengan credentials:
+   Email: admin@example.com
+   Password: password
+3. Expected Result: Redirect ke dashboard
+4. Verify: Session aktif sebagai admin
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 2: Akses Halaman Index Tipe Tiket
+───────────────────────────────────────
+
+1. Navigate ke: http://localhost:8000/admin/tipe-tikets
+2. Verify Elements:
+   [✓] Title "Manajemen Tipe Tiket"
+   [✓] Button "Tambah Tipe Tiket"
+   [✓] Table dengan kolom: No, Nama Tipe Tiket, Aksi
+   [✓] Data awal muncul (5 items):
+       - Reguler
+       - VIP
+       - Early Bird
+       - Student
+       - Premium
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 3: CREATE - Tambah Tipe Tiket Baru
+─────────────────────────────────────────
+
+1. Klik button "Tambah Tipe Tiket"
+2. Expected: Modal dialog muncul dengan form input
+3. Input "Grup A"
+4. Klik "Simpan"
+5. Verify:
+   [✓] Modal close
+   [✓] Toast notification "Tipe tiket berhasil ditambahkan." muncul
+   [✓] Data baru muncul di tabel
+   [✓] Database terupdate
+
+Test Validation Error:
+1. Klik "Tambah Tipe Tiket" lagi
+2. Coba input nama yang sama "Grup A"
+3. Expected: Error message "Nama tipe tiket sudah ada."
+4. Klik "Batal" atau refresh
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 4: READ - Lihat Detail Tipe Tiket
+───────────────────────────────────────
+
+1. Di halaman index, klik nama tipe tiket (misalnya "VIP")
+2. Expected: Halaman detail terbuka
+3. Verify:
+   [✓] Detail tipe tiket ditampilkan
+   [✓] Nama "VIP" terlihat
+   [✓] Tanggal created_at terlihat
+   [✓] Button "Edit" tersedia
+   [✓] Button "Kembali" tersedia
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 5: UPDATE - Edit Tipe Tiket
+──────────────────────────────────
+
+Method A - Via Detail Page:
+1. Buka detail tipe tiket (TEST 4)
+2. Klik button "Edit"
+3. Expected: Form edit terbuka dengan data pre-filled
+4. Ubah nama "VIP" menjadi "VIP Premium"
+5. Klik "Simpan"
+6. Verify:
+   [✓] Form close
+   [✓] Toast "Tipe tiket berhasil diperbarui." muncul
+   [✓] Redirect ke index
+   [✓] Data berubah di tabel
+
+Method B - Via Modal:
+1. Di halaman index, klik button "Edit" di baris yang diinginkan
+2. Modal edit terbuka dengan data pre-filled
+3. Ubah nama
+4. Klik "Simpan"
+5. Verify: Sama seperti Method A
+
+Test Validation:
+1. Coba ubah dengan nama yang sudah ada
+2. Expected: Error message "Nama tipe tiket sudah ada."
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 6: DELETE - Hapus Tipe Tiket
+───────────────────────────────────
+
+1. Di halaman index, klik button "Hapus" pada "Grup A" (yang dibuat di TEST 3)
+2. Expected: Modal konfirmasi muncul
+3. Message: "Apakah Anda yakin ingin menghapus tipe tiket ini?"
+4. Klik "Hapus"
+5. Verify:
+   [✓] Modal close
+   [✓] Toast "Tipe tiket berhasil dihapus." muncul
+   [✓] Data hilang dari tabel
+   [✓] Database terupdate
+
+Test Cancel:
+1. Klik "Hapus" pada item lain
+2. Klik "Batal" di modal
+3. Expected: Modal close, data tetap ada
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 7: Error Handling - Invalid Input
+───────────────────────────────────────
+
+1. Buka form create/edit
+2. Coba submit dengan field kosong
+3. Expected: Error message "Nama tipe tiket wajib diisi."
+4. Input text yang sangat panjang (lebih dari 255 karakter)
+5. Expected: Error "Nama tipe tiket maksimal 255 karakter."
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 8: Authorization - Non-Admin Access
+──────────────────────────────────────────
+
+1. Logout dari admin account
+2. Login dengan user biasa (bukan admin)
+3. Coba akses: http://localhost:8000/admin/tipe-tikets
+4. Expected: 403 Forbidden atau redirect ke home
+5. Verify: User biasa tidak bisa akses admin area
+
+──────────────────────────────────────────────────────────────────────────────
+
+═════════════════════════════════════════════════════════════════════════════════
+COMMAND LINE TESTING
+═════════════════════════════════════════════════════════════════════════════════
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 9: Verify Routes
+──────────────────────
+
+Command:
+  php artisan route:list | findstr tipe-tikets
+
+Expected Output:
+  GET|HEAD        admin/tipe-tikets ................. admin.tipe-tikets.index
+  POST            admin/tipe-tikets ................. admin.tipe-tikets.store
+  GET|HEAD        admin/tipe-tikets/create ........ admin.tipe-tikets.create
+  GET|HEAD        admin/tipe-tikets/{tipe_tiket} ... admin.tipe-tikets.show
+  PUT|PATCH       admin/tipe-tikets/{tipe_tiket} . admin.tipe-tikets.update
+  DELETE          admin/tipe-tikets/{tipe_tiket} admin.tipe-tikets.destroy
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 10: Database Query
+────────────────────────
+
+Command:
+  php artisan tinker
+
+Dalam tinker:
+  > App\Models\TipeTiket::all()
+  
+Expected:
+  Data awal muncul (5 items)
+
+Verify count:
+  > App\Models\TipeTiket::count()
+  
+Expected: 5 (atau sesuai jumlah yang ada)
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 11: Re-seed Data
+──────────────────────
+
+Command:
+  php artisan db:seed --class=TipeTiketSeeder
+
+Expected:
+  INFO  Seeding database.
+
+Verify:
+  > App\Models\TipeTiket::where('nama', 'VIP')->first()
+  
+Expected: Record dengan nama VIP ditemukan
+
+──────────────────────────────────────────────────────────────────────────────
+
+═════════════════════════════════════════════════════════════════════════════════
+API TESTING (CURL / POSTMAN)
+═════════════════════════════════════════════════════════════════════════════════
+
+Setup:
+• Pastikan CSRF protection handling
+• Use cookie for session
+• Atau tambahkan API authentication
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 12: GET Index (List All)
+──────────────────────────────
+
+Curl:
+  curl -H "Accept: application/json" \
+    http://localhost:8000/admin/tipe-tikets
+
+Expected:
+  View rendered sebagai HTML (bukan JSON API)
+  
+Note: Route ini mengharapkan view, bukan JSON response
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 13: POST Store (Create)
+──────────────────────────────
+
+Curl:
+  curl -X POST http://localhost:8000/admin/tipe-tikets \
+    -H "Content-Type: application/x-www-form-urlencoded" \
+    -d "nama=Test&_token=YOUR_CSRF_TOKEN"
+
+Expected:
+  Redirect ke index dengan success message
+
+Note: Perlu handle CSRF token dari GET request terlebih dahulu
+
+──────────────────────────────────────────────────────────────────────────────
+
+═════════════════════════════════════════════════════════════════════════════════
+LOAD & STRESS TESTING (OPTIONAL)
+═════════════════════════════════════════════════════════════════════════════════
+
+Test dengan data besar:
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 14: Insert 1000 Records
+──────────────────────────────
+
+Script (PHP):
+  $faker = \Faker\Factory::create();
+  for ($i = 0; $i < 1000; $i++) {
+      \App\Models\TipeTiket::create([
+          'nama' => $faker->unique()->word
+      ]);
+  }
+
+Verify Performance:
+  • Page load time masih acceptable
+  • No query timeouts
+  • Memory usage reasonable
+
+──────────────────────────────────────────────────────────────────────────────
+
+═════════════════════════════════════════════════════════════════════════════════
+SECURITY TESTING
+═════════════════════════════════════════════════════════════════════════════════
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 15: CSRF Protection
+──────────────────────────
+
+1. Open form create/edit
+2. Inspect HTML, check for hidden _token field
+3. Try submit form without token
+4. Expected: 419 Page Expired error
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 16: SQL Injection Prevention
+──────────────────────────────────
+
+Input dalam form:
+  nama: '; DROP TABLE tipe_tikets; --
+
+Submit:
+1. Expected: Treated as regular string
+2. Check database: tabel tetap ada
+3. Verify: Data tersimpan tanpa execute command
+
+──────────────────────────────────────────────────────────────────────────────
+
+TEST 17: XSS Prevention
+────────────────────────
+
+Input dalam form:
+  nama: <script>alert('XSS')</script>
+
+Submit:
+1. Expected: Alert tidak muncul
+2. Display di table: String ditampilkan as-is (escaped)
+3. Check source: Script tag di-escape
+
+──────────────────────────────────────────────────────────────────────────────
+
+═════════════════════════════════════════════════════════════════════════════════
+REGRESSION TESTING CHECKLIST
+═════════════════════════════════════════════════════════════════════════════════
+
+Setelah update/maintenance, verify:
+
+[  ] CRUD functions masih bekerja
+[  ] Database migration masih intact
+[  ] Routes masih terdaftar
+[  ] Views masih render dengan baik
+[  ] Validation rules masih enforce
+[  ] Authorization middleware masih aktif
+[  ] Data seeding masih berfungsi
+[  ] Error handling masih proper
+[  ] Performance acceptable
+[  ] No console errors
+[  ] No database errors
+[  ] Toast notifications muncul
+[  ] Redirect flow correct
+
+═════════════════════════════════════════════════════════════════════════════════
+SIGN OFF
+═════════════════════════════════════════════════════════════════════════════════
+
+Tester Name: ____________________     Date: ______________
+
+All Tests Passed: [  ] YES   [  ] NO
+
+Issues Found: ________________________________________________________________
+
+Sign: ____________________
+
+═════════════════════════════════════════════════════════════════════════════════
